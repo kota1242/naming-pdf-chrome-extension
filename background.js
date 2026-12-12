@@ -185,7 +185,7 @@ chrome.action.onClicked.addListener(async (tab) => {
         chrome.i18n.getMessage('notificationApiKeyRequiredMessage'),
         2
       );
-      chrome.tabs.create({ url: chrome.runtime.getURL('popup.html') + '?reason=no_api_key' });
+      chrome.tabs.create({ url: chrome.runtime.getURL('options.html') + '?reason=no_api_key' });
       // バッジのテキストと色を両方クリアして、処理が完了したことをユーザーに示す
       chrome.action.setBadgeText({ text: '' });
       chrome.action.setBadgeBackgroundColor({ color: null });

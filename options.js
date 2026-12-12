@@ -1,5 +1,5 @@
 
-// popup.js
+// options.js
 
 // ページ内のテキストを国際化(i18n)対応の文言に置き換える
 function localizeHTML() {

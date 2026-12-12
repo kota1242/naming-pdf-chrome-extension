@@ -31,7 +31,7 @@
       "128": "icon128.png"
     }
   },
-  "options_page": "popup.html",
+  "options_page": "options.html",
   "background": {
     "service_worker": "background.js",
     "type": "module"
