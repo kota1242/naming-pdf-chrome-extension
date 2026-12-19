@@ -1,9 +1,10 @@
 // background.js
 
+import { GEMINI_MODEL } from './config.js';
+
 // --- 定数定義 ---
 
 const OFFSCREEN_DOCUMENT_PATH = '/offscreen.html';
-const GEMINI_MODEL = 'gemini-3.5-flash-lite';
 
 // --- Offscreen Document 管理 ---
 

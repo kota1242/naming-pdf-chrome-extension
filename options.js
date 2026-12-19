@@ -1,6 +1,8 @@
 
 // options.js
 
+import { GEMINI_MODEL } from './config.js';
+
 // ページ内のテキストを国際化(i18n)対応の文言に置き換える
 function localizeHTML() {
   // タイトル
@@ -14,6 +16,12 @@ function localizeHTML() {
 
   // プレースホルダーなど、属性値を設定
   document.getElementById('api-key-input').placeholder = chrome.i18n.getMessage('apiKeyPlaceholder');
+
+  // 使用モデル情報（プレースホルダーにconfig.jsのモデル名を埋め込む）
+  const modelInfoElement = document.getElementById('model-info');
+  if (modelInfoElement) {
+    modelInfoElement.textContent = chrome.i18n.getMessage('modelInfo', [GEMINI_MODEL]);
+  }
 
   // HTMLを含む可能性のある要素（リンクなど）
   const feedbackElement = document.querySelector('[data-i18n-html="feedbackText"]');

@@ -55,6 +55,15 @@
   "optionsPageInstruction": {
     "message": "To open this settings page again, right-click the extension icon and select \"Options\"."
   },
+  "modelInfo": {
+    "message": "Model: $1 (fixed)",
+    "placeholders": {
+      "1": {
+        "content": "$1",
+        "example": "gemini-3.5-flash-lite"
+      }
+    }
+  },
   "statusApiKeyMissing": {
     "message": "API key is not configured. Please save your key."
   },

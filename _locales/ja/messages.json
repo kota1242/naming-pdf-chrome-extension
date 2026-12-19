@@ -55,6 +55,15 @@
   "optionsPageInstruction": {
     "message": "再度この設定画面を開くには、拡張機能アイコンを右クリックして「オプション」を選択してください。"
   },
+  "modelInfo": {
+    "message": "使用モデル: $1（変更不可）",
+    "placeholders": {
+      "1": {
+        "content": "$1",
+        "example": "gemini-3.5-flash-lite"
+      }
+    }
+  },
   "statusApiKeyMissing": {
     "message": "APIキーが設定されていません。キーを保存してください。"
   },
