@@ -152,6 +152,12 @@ function showNotification(title, message, priority = 0) {
 }
 
 // --- イベントリスナー ---
+chrome.runtime.onInstalled.addListener((details) => {
+  if (details.reason === 'install') {
+    chrome.tabs.create({ url: chrome.runtime.getURL('options.html') });
+  }
+});
+
 chrome.action.onClicked.addListener(async (tab) => {
   if (!tab || !tab.url) {
     console.error("アクティブなタブの情報が取得できませんでした。");
