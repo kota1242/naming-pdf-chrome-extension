@@ -20,7 +20,10 @@
     "message": "ここにAPIキーを貼り付けます"
   },
   "apiKeyDescriptionPrefix": {
-    "message": "必須：APIキーを入力してください。"
+    "message": "APIキーを入力してください。"
+  },
+  "requiredBadge": {
+    "message": "必須"
   },
   "apiKeyDescriptionLinkText": {
     "message": "Google AI Studio"
