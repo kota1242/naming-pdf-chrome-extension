@@ -17,6 +17,20 @@ function localizeHTML() {
   // プレースホルダーなど、属性値を設定
   document.getElementById('api-key-input').placeholder = chrome.i18n.getMessage('apiKeyPlaceholder');
 
+  // APIキー必須案内とGoogle AI Studioへのリンク
+  const apiKeyDescriptionElement = document.getElementById('api-key-description');
+  if (apiKeyDescriptionElement) {
+    const prefix = chrome.i18n.getMessage('apiKeyDescriptionPrefix');
+    const linkText = chrome.i18n.getMessage('apiKeyDescriptionLinkText');
+    const suffix = chrome.i18n.getMessage('apiKeyDescriptionSuffix');
+    const link = document.createElement('a');
+    link.href = 'https://aistudio.google.com/apikey';
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.textContent = linkText;
+    apiKeyDescriptionElement.replaceChildren(prefix, link, suffix);
+  }
+
   // 使用モデル情報（プレースホルダーにconfig.jsのモデル名を埋め込む）
   const modelInfoElement = document.getElementById('model-info');
   if (modelInfoElement) {
@@ -42,6 +56,8 @@ document.addEventListener('DOMContentLoaded', () => {
   // --- HTML要素の取得 ---
   const messageArea = document.getElementById('message-area');
   const apiKeyInput = document.getElementById('api-key-input');
+  const testApiKeyButton = document.getElementById('test-api-key-button');
+  const apiTestStatus = document.getElementById('api-test-status');
   const pdfPageCountInput = document.getElementById('pdf-page-count-input');
 
   // プロンプト関連の要素
@@ -56,6 +72,12 @@ document.addEventListener('DOMContentLoaded', () => {
   const saveButton = document.getElementById('save-button');
 
   // --- 関数定義 ---
+
+  // テスト接続の結果表示を更新する
+  function setApiTestStatus(message, statusClass = '') {
+    apiTestStatus.textContent = message;
+    apiTestStatus.className = statusClass;
+  }
 
   // UIの状態を「表示モード」にする
   function setDisplayMode(currentPrompt) {
@@ -83,6 +105,45 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // --- イベントリスナー設定 ---
+
+  // APIキーが変更されたら以前のテスト接続結果をクリア
+  apiKeyInput.addEventListener('input', () => {
+    setApiTestStatus('');
+  });
+
+  // 「テスト接続」ボタンのクリック処理
+  testApiKeyButton.addEventListener('click', async () => {
+    const apiKey = apiKeyInput.value.trim();
+    if (!apiKey) {
+      setApiTestStatus(chrome.i18n.getMessage('errorApiKeyRequired'), 'error');
+      return;
+    }
+
+    testApiKeyButton.disabled = true;
+    setApiTestStatus(chrome.i18n.getMessage('testApiKeyChecking'), 'checking');
+
+    try {
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}`;
+      const response = await fetch(url, {
+        method: 'GET',
+        headers: { 'x-goog-api-key': apiKey }
+      });
+
+      if (response.ok) {
+        setApiTestStatus(chrome.i18n.getMessage('testApiKeySuccess'), 'success');
+      } else if (response.status === 400 || response.status === 403) {
+        setApiTestStatus(chrome.i18n.getMessage('testApiKeyInvalid'), 'error');
+      } else if (response.status === 404) {
+        setApiTestStatus(chrome.i18n.getMessage('testApiKeyModelNotFound'), 'error');
+      } else {
+        setApiTestStatus(chrome.i18n.getMessage('testApiKeyError', [`HTTP ${response.status}`]), 'error');
+      }
+    } catch (error) {
+      setApiTestStatus(chrome.i18n.getMessage('testApiKeyError', [error.message]), 'error');
+    } finally {
+      testApiKeyButton.disabled = false;
+    }
+  });
 
   // 「編集」ボタンのクリック処理
   editPromptButton.addEventListener('click', () => {

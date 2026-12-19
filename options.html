@@ -68,7 +68,28 @@
     .button-group {
       margin-top: 10px;
       display: flex;
+      flex-wrap: wrap;
+      align-items: center;
       gap: 10px;
+    }
+    .setting-item a {
+      color: #007bff;
+      text-decoration: none;
+    }
+    .setting-item a:hover {
+      text-decoration: underline;
+    }
+    #api-test-status {
+      font-size: 12px;
+    }
+    #api-test-status.checking {
+      color: #666;
+    }
+    #api-test-status.success {
+      color: #008000;
+    }
+    #api-test-status.error {
+      color: #D8000C;
     }
     .info-section {
       margin-top: 20px;
@@ -93,7 +114,12 @@
 
   <div class="setting-item">
     <label for="api-key-input" data-i18n="apiKeyLabel"></label>
+    <p id="api-key-description" style="font-size:12px; color:#666; margin-top:0;"></p>
     <input type="password" id="api-key-input">
+    <div class="button-group">
+      <button type="button" id="test-api-key-button" data-i18n="testApiKeyButtonText"></button>
+      <span id="api-test-status"></span>
+    </div>
   </div>
 
   <div class="setting-item">

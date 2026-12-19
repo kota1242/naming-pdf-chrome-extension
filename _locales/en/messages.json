@@ -19,6 +19,39 @@
   "apiKeyPlaceholder": {
     "message": "Paste your API key here"
   },
+  "apiKeyDescriptionPrefix": {
+    "message": "Required: Enter your API key. You can get one from "
+  },
+  "apiKeyDescriptionLinkText": {
+    "message": "Google AI Studio"
+  },
+  "apiKeyDescriptionSuffix": {
+    "message": "."
+  },
+  "testApiKeyButtonText": {
+    "message": "Test Connection"
+  },
+  "testApiKeyChecking": {
+    "message": "Checking..."
+  },
+  "testApiKeySuccess": {
+    "message": "Connection succeeded."
+  },
+  "testApiKeyInvalid": {
+    "message": "Connection failed. Please check your API key."
+  },
+  "testApiKeyModelNotFound": {
+    "message": "Connection failed. The configured model is unavailable."
+  },
+  "testApiKeyError": {
+    "message": "Connection failed. ($1)",
+    "placeholders": {
+      "1": {
+        "content": "$1",
+        "example": "HTTP 500"
+      }
+    }
+  },
   "pageCountLabel": {
     "message": "PDF pages to load:"
   },

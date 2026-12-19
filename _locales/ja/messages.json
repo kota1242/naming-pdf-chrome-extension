@@ -19,6 +19,39 @@
   "apiKeyPlaceholder": {
     "message": "ここにAPIキーを貼り付けます"
   },
+  "apiKeyDescriptionPrefix": {
+    "message": "必須：APIキーを入力してください。"
+  },
+  "apiKeyDescriptionLinkText": {
+    "message": "Google AI Studio"
+  },
+  "apiKeyDescriptionSuffix": {
+    "message": " から取得できます。"
+  },
+  "testApiKeyButtonText": {
+    "message": "テスト接続"
+  },
+  "testApiKeyChecking": {
+    "message": "確認中..."
+  },
+  "testApiKeySuccess": {
+    "message": "接続に成功しました。"
+  },
+  "testApiKeyInvalid": {
+    "message": "接続に失敗しました。APIキーを確認してください。"
+  },
+  "testApiKeyModelNotFound": {
+    "message": "接続に失敗しました。使用モデルを利用できません。"
+  },
+  "testApiKeyError": {
+    "message": "接続に失敗しました。($1)",
+    "placeholders": {
+      "1": {
+        "content": "$1",
+        "example": "HTTP 500"
+      }
+    }
+  },
   "pageCountLabel": {
     "message": "PDFの読み込みページ数:"
   },
