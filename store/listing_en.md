@@ -10,13 +10,13 @@ With extension: Vaswani_Shazeer_2017_AttentionIsAllYouNeed.pdf
 - Anyone who downloads academic papers
 
 🚀 How to Use
-1. Get your Gemini API key from Google AI Studio
+1. Get your Gemini API key from Google AI Studio (takes just a few steps)
 2. Enter the API key in the extension's options page
 3. On any PDF page, just click the extension icon!
 
 ⚠️ Important Notes
-- Gemini API key required (free tier available)
-- Usage is subject to your Gemini API limits
+- A Gemini API key is required. Within the free tier limits, there is no charge.
+- Usage is subject to your Gemini API limits.
 - May not work on some PDF pages
 
 ✒️ Notes:
