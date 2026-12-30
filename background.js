@@ -122,6 +122,13 @@ function stripHtmlTags(str) {
   return str.replace(/<[^>]*>/g, '');
 }
 
+// ファイル名に使えない文字を処理するヘルパー関数
+function sanitizeFilename(str) {
+  return str
+    .replace(/[/\\*?]/g, '')
+    .replace(/[:"<>|]/g, '_');
+}
+
 // Offscreen からのログを背景側に転送して見える化
 chrome.runtime.onMessage.addListener((message) => {
   if (message && message.type === 'offscreen-log') {
@@ -226,9 +233,10 @@ chrome.action.onClicked.addListener(async (tab) => {
       throw new Error("AIによるファイル名生成に失敗、またはファイル名が空です。");
     }
 
+    const sanitizedTitle = sanitizeFilename(cleanedTitle.trim());
+
     // 5. ファイルをダウンロード
-    const trimmedTitle = cleanedTitle.trim();
-    const filename = trimmedTitle.endsWith('.pdf') ? trimmedTitle : `${trimmedTitle}.pdf`;
+    const filename = sanitizedTitle.endsWith('.pdf') ? sanitizedTitle : `${sanitizedTitle}.pdf`;
     console.log('最終的なファイル名:', filename);
     chrome.downloads.download({
       url: url,
