@@ -6,6 +6,10 @@ import { GEMINI_MODEL } from './config.js';
 
 const OFFSCREEN_DOCUMENT_PATH = '/offscreen.html';
 
+// 処理中の多重実行防止用フラグと、バッジ消去タイマーのID
+let isProcessing = false;
+let badgeClearTimer = null;
+
 // --- Offscreen Document 管理 ---
 
 let creating;
@@ -180,6 +184,18 @@ chrome.action.onClicked.addListener(async (tab) => {
     console.error("アクティブなタブの情報が取得できませんでした。");
     return;
   }
+
+  // 処理中（アイコン押下〜ダウンロード開始まで）の追撃クリックを無視する
+  if (isProcessing) {
+    return;
+  }
+  isProcessing = true;
+  // 前回の「完了」/「エラー」バッジ消去タイマーをキャンセルし、今回のバッジを途中で消さない
+  if (badgeClearTimer) {
+    clearTimeout(badgeClearTimer);
+    badgeClearTimer = null;
+  }
+
   const url = tab.url;
   console.log('現在のURL:', url);
 
@@ -252,6 +268,8 @@ chrome.action.onClicked.addListener(async (tab) => {
       filename: filename,
       saveAs: false
     }, (downloadId) => {
+      // ダウンロード開始の成否が確定した時点でロックを解除する
+      isProcessing = false;
       if (chrome.runtime.lastError) {
         console.error("ダウンロードに失敗しました:", chrome.runtime.lastError.message);
         // ダウンロード失敗の通知
@@ -263,16 +281,18 @@ chrome.action.onClicked.addListener(async (tab) => {
         // 処理中バッジを残し続けないよう、エラー表示にして時間経過で消す
         chrome.action.setBadgeBackgroundColor({ color: '#FF0000' });
         chrome.action.setBadgeText({ text: 'エラー' });
-        setTimeout(() => chrome.action.setBadgeText({ text: '' }), 5000);
+        badgeClearTimer = setTimeout(() => chrome.action.setBadgeText({ text: '' }), 5000);
       } else {
         console.log("ダウンロードを開始しました。 Download ID:", downloadId);
         chrome.action.setBadgeBackgroundColor({ color: '#008000' }); // 緑色
         chrome.action.setBadgeText({ text: '完了' });
-        setTimeout(() => chrome.action.setBadgeText({ text: '' }), 3000);
+        badgeClearTimer = setTimeout(() => chrome.action.setBadgeText({ text: '' }), 3000);
       }
     });
 
   } catch (error) {
+    // APIキー未設定の早期returnより前に必ずロックを解除する
+    isProcessing = false;
     console.error("処理に失敗しました:", error.message);
 
     // エラー内容に応じた通知メッセージを生成
@@ -302,6 +322,6 @@ chrome.action.onClicked.addListener(async (tab) => {
     // バッジをエラー表示に設定
     chrome.action.setBadgeBackgroundColor({ color: '#FF0000' }); // 赤色
     chrome.action.setBadgeText({ text: 'エラー' });
-    setTimeout(() => chrome.action.setBadgeText({ text: '' }), 5000); // 少し長めに表示
+    badgeClearTimer = setTimeout(() => chrome.action.setBadgeText({ text: '' }), 5000); // 少し長めに表示
   }
 });
