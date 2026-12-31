@@ -91,29 +91,38 @@ function arrayBufferToBase64(buffer) {
 async function getPdfText(pdfData, pageCount) {
   await setupOffscreenDocument();
   return new Promise((resolve, reject) => {
+    let settled = false;
+    // 成功・エラー・タイムアウトのどの終わり方でも、待ち受けとタイマーを必ず片付ける
+    const cleanup = () => {
+      clearTimeout(timeout);
+      chrome.runtime.onMessage.removeListener(listener);
+    };
+    const finish = (callback, value) => {
+      if (settled) return;
+      settled = true;
+      cleanup();
+      callback(value);
+    };
     const timeout = setTimeout(() => {
-      reject(new Error('PDFテキスト抽出がタイムアウトしました。'));
+      finish(reject, new Error('PDFテキスト抽出がタイムアウトしました。'));
     }, 30000);
     const listener = (message) => {
-      // リスナーは一度しか使わないので、タイプをチェックしてすぐに削除
-      if (message.type === 'pdf-text-extracted' || message.type === 'pdf-text-error' || message.type === 'offscreen-error') {
-        clearTimeout(timeout);
-        chrome.runtime.onMessage.removeListener(listener);
-        if (message.type === 'pdf-text-extracted') {
-          resolve(message.text);
-        } else if (message.type === 'pdf-text-error') {
-          reject(new Error('Offscreen DocumentでのPDF解析に失敗: ' + message.error));
-        } else { // offscreen-error
-          console.error('Offscreen ドキュメント実行時エラー:', message);
-          reject(new Error(`Offscreen 実行エラー: ${message.error || '詳細不明'}`));
-        }
+      if (!message) return;
+      if (message.type === 'pdf-text-extracted') {
+        finish(resolve, message.text);
+      } else if (message.type === 'pdf-text-error') {
+        finish(reject, new Error('Offscreen DocumentでのPDF解析に失敗: ' + message.error));
+      } else if (message.type === 'offscreen-error') {
+        console.error('Offscreen ドキュメント実行時エラー:', message);
+        finish(reject, new Error(`Offscreen 実行エラー: ${message.error || '詳細不明'}`));
       }
     };
     chrome.runtime.onMessage.addListener(listener);
 
     // ArrayBufferをBase64文字列に変換して送信
     const base64PdfData = arrayBufferToBase64(pdfData);
-    chrome.runtime.sendMessage({ type: 'extract-pdf-text', base64PdfData: base64PdfData, pageCount });
+    chrome.runtime.sendMessage({ type: 'extract-pdf-text', base64PdfData: base64PdfData, pageCount })
+      .catch((error) => finish(reject, error));
   });
 }
 
