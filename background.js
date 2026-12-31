@@ -260,6 +260,10 @@ chrome.action.onClicked.addListener(async (tab) => {
           chrome.i18n.getMessage('notificationDownloadFailedMessage', [chrome.runtime.lastError.message]),
           2
         );
+        // 処理中バッジを残し続けないよう、エラー表示にして時間経過で消す
+        chrome.action.setBadgeBackgroundColor({ color: '#FF0000' });
+        chrome.action.setBadgeText({ text: 'エラー' });
+        setTimeout(() => chrome.action.setBadgeText({ text: '' }), 5000);
       } else {
         console.log("ダウンロードを開始しました。 Download ID:", downloadId);
         chrome.action.setBadgeBackgroundColor({ color: '#008000' }); // 緑色
