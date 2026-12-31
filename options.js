@@ -181,7 +181,7 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     chrome.storage.local.set(dataToSave, () => {
-      console.log('設定が保存されました:', dataToSave);
+      console.log('設定が保存されました:', { systemPrompt, pdfPageCount });
       // 保存が完了したら、タブを閉じる
       chrome.tabs.getCurrent((tab) => {
         if (tab) {
